@@ -1,12 +1,25 @@
-# India 2024 election results, booth by booth
+<div align="center">
 
-Votes for every candidate at **1,026,517 polling stations** in the 2024 Lok Sabha election, with a location for each.
+<h1>Every polling station in India's 2024 election</h1>
 
-![Every polling station in India's 2024 Lok Sabha election, coloured by the party that came first there](media/booths.png)
+Candidate votes and a map location for each booth of the Lok Sabha election.
+
+[![Polling stations](https://img.shields.io/badge/polling_stations-1%2C026%2C517-24292f)](https://github.com/Pruthvirajcodes/india-2024-votes-by-booth/releases/latest)
+[![Vote rows](https://img.shields.io/badge/candidate_rows-16.0M-24292f)](DATA.md#results)
+[![Segments](https://img.shields.io/badge/segments-3%2C901_of_4%2C134-24292f)](DATA.md#coverage)
+[![Release](https://img.shields.io/badge/release-v1.0.0-24292f)](https://github.com/Pruthvirajcodes/india-2024-votes-by-booth/releases/latest)
+[![Licence](https://img.shields.io/badge/licence-CC0-24292f)](LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/booths-dark.png">
+  <img alt="Every polling station in India's 2024 Lok Sabha election, coloured by the party that came first there" src="media/booths-light.png">
+</picture>
+
+</div>
 
 ## Download
 
-Get the files from the [latest release](https://github.com/Pruthvirajcodes/india-2024-booth-results/releases/latest).
+Get the files from the [latest release](https://github.com/Pruthvirajcodes/india-2024-votes-by-booth/releases/latest).
 
 | File | One row per |
 |---|---|
