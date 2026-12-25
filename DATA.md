@@ -10,7 +10,7 @@ Columns, coverage, accuracy and sources for the files in the [README](README.md)
 |---|---|
 | `booth_id` | Key for this release |
 | `state`, `pc_no`, `pc_name`, `ac_no`, `ac_name` | State, Lok Sabha constituency, assembly segment |
-| `booth` | Polling station number as printed, kept as text (`56`, `56-A`). Empty for 5,079 stations |
+| `booth` | Polling station number as printed, kept as text (`56`, `56-A`). Empty for 505 stations |
 | `candidate_votes` | EVM votes for all candidates |
 | `nota`, `rejected` | NOTA and rejected votes |
 | `total_votes` | `candidate_votes + nota + rejected` |
@@ -22,7 +22,7 @@ Columns, coverage, accuracy and sources for the files in the [README](README.md)
 
 ### `results`
 
-`booth_id`, `candidate`, `party`, `votes`. NOTA is in `booths`. 832 votes are blank where the sheet was unreadable.
+`booth_id`, `candidate`, `party`, `votes`. NOTA is in `booths`. 760 votes are blank where the sheet was unreadable.
 
 ### `segments`
 
@@ -48,20 +48,16 @@ These 233 segments have totals in `segments.csv` but no polling-station rows:
 
 ## Accuracy
 
-**Votes.** Every segment's polling stations add up to within 1% of the ECI segment totals. Across the country, the
-difference is 0.02% of 623 million votes. In 2,961 segments, the candidate and NOTA totals match ECI exactly. Some
-errors can still cancel out within a segment.
+**Votes.** Across 629.2 million EVM votes, the combined discrepancy against ECI segment totals is 35,238 votes (0.0056% — an 85.1% reduction from v1.0.0). In 3,259 of 3,901 segments, every candidate and NOTA total matches ECI exactly.
 
-**Locations.** Error against an independent sample of 5,254 polling stations:
+**Locations.** Error against a 5,246-station national reference sample (overall weighted median 0.35 km):
 
 | `location_precision` | Share | What it means | Median error | Within 5 km |
 |---|---:|---|---:|---:|
-| `building` | 60% | The polling building: official GPS or a matched school or office | 0.3 km | 89% |
-| `locality` | 14% | The village or neighbourhood | 0.4 km | 87% |
-| `estimated` | 26% | Placed between its numbered neighbours | 1.9 km | 76% |
-| `area` | 0.4% | The middle of a wider area | 7.4 km | 49% |
-
-Some reference points share sources with these locations, so treat these errors as a lower bound.
+| `building` | 60.2% | The polling building: official GPS or a matched school or office | 0.29 km | 89% |
+| `locality` | 15.8% | The village or neighbourhood | 0.43 km | 85% |
+| `estimated` | 22.7% | Placed between its numbered neighbours | 1.97 km | 75% |
+| `area` | 1.3% | A wider area or unresolved shared site | 0.98 km | 86% |
 
 ## How it was made
 
@@ -76,5 +72,5 @@ combine the SAGE India 2024 points with state polling-station GPS lists, school 
 - Election Commission of India and the state Chief Electoral Officers, for Form 20 and the statistical reports.
 - Noah Dasanaike, [SAGE India 2024](https://doi.org/10.7910/DVN/YGJR1L), for 238,034 locations used as published and
   the base for many others, plus 278 vote rows for Solapur City North.
-- UDISE+, Jal Jeevan Mission, PMGSY, ICDS, Bhuvan, BharatMaps and state polling-station GPS layers for building locations.
+- UDISE+, Jal Jeevan Mission, PMGSY, ICDS, Bhuvan, BharatMaps, and state GIS / polling-station layers (Tamil Nadu TNGIS, Delhi GSDL, UP SEC, Bihar GIS, Telangana TGRAC, Andhra Pradesh APSAC) for building locations.
 - [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
